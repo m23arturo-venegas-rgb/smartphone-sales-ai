@@ -1,0 +1,33 @@
+{
+  "data_origin": "SYNTHETIC_DEMO",
+  "is_real_data": false,
+  "warning": "DATOS FICTICIOS generados por ml/etl/synthetic.py. No son ventas reales.",
+  "generator": "ml/etl/synthetic.py",
+  "seed": 42,
+  "period": {
+    "start": "2021-01",
+    "end": "2026-11"
+  },
+  "rows": 17673,
+  "generated_at": "2026-12-07T00:49:47+00:00",
+  "store": "Comercio ficticio con 3 sucursales ficticias en Puebla",
+  "brands": [
+    "Apple",
+    "Google",
+    "Huawei",
+    "Motorola",
+    "OPPO",
+    "Samsung",
+    "Xiaomi",
+    "vivo"
+  ],
+  "models": 25,
+  "injected_quality_issues": [
+    "1% precios faltantes",
+    "0.3% marcas con formato inconsistente",
+    "0.2% filas sin modelo",
+    "0.3% devoluciones (unidades negativas)",
+    "3 filas con cantidad atípica (250)",
+    "0.5% duplicados exactos"
+  ]
+}

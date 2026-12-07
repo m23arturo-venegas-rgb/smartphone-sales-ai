@@ -1,0 +1,21 @@
+[Unit]
+Description=SmartphoneSales AI - API FastAPI
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=smartphone
+Group=smartphone
+WorkingDirectory=/opt/smartphone-sales-ai
+EnvironmentFile=/etc/smartphone-sales/app.env
+# Solo localhost: la API no se expone a Internet.
+ExecStart=/opt/smartphone-sales-ai/.venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --workers 2
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

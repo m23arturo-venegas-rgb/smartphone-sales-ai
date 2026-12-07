@@ -1,0 +1,9 @@
+{
+  "Fecha de ticket": "sale_date",
+  "Fabricante": "brand",
+  "Equipo": "model",
+  "Pzas": "units",
+  "Precio venta": "unit_price",
+  "Total": "amount",
+  "Tienda": "branch"
+}

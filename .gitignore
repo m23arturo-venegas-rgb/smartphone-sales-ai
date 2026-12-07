@@ -1,0 +1,64 @@
+# --- Secretos y credenciales (NUNCA versionar) ---
+.aws/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+id_rsa*
+credentials
+credentials.*
+kaggle.json
+secrets/
+
+# --- Entorno Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Datos ---
+# Datos POS reales: confidenciales, fuera de Git
+data/raw/pos/*
+!data/raw/pos/.gitkeep
+!data/raw/pos/README.md
+!data/raw/pos/column_mapping.example.json
+# Salidas regenerables del ETL
+data/processed/*
+!data/processed/.gitkeep
+data/curated/*
+!data/curated/.gitkeep
+# Datos de contexto de mercado descargados (licencia de terceros)
+data/market_context/*.csv
+data/market_context/*.xlsx
+# Excepción: cifras públicas transcritas de comunicados de prensa de IDC, con atribución (ver README de la carpeta)
+!data/market_context/idc_worldwide_smartphone_shipments.csv
+# Datos sintéticos generados (se regeneran con scripts/generate_synthetic_data.py)
+data/sample_synthetic/*.csv
+
+# --- Artefactos de ML y MLOps ---
+models/*
+!models/.gitkeep
+mlruns/
+mlartifacts/
+mlflow.db
+
+# --- Bases de datos locales y logs ---
+*.db
+*.sqlite
+*.sqlite3
+logs/
+*.log
+
+# --- IDE / SO ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

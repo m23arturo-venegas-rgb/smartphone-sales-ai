@@ -1,0 +1,26 @@
+[project]
+name = "smartphone-sales-ai"
+version = "0.1.0"
+description = "Sistema Inteligente de Análisis y Predicción de Ventas de Smartphones (UTBIS Puebla)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = [".venv", "mlruns"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101", "B008", "S311"]  # assert en tests; Depends() en FastAPI; random no criptográfico para datos sintéticos
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

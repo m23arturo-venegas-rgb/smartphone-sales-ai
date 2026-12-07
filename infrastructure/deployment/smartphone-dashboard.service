@@ -1,0 +1,24 @@
+[Unit]
+Description=SmartphoneSales AI - Dashboard Streamlit
+After=network-online.target smartphone-api.service
+Wants=smartphone-api.service
+
+[Service]
+User=smartphone
+Group=smartphone
+WorkingDirectory=/opt/smartphone-sales-ai
+EnvironmentFile=/etc/smartphone-sales/app.env
+# ProtectHome oculta /home: Streamlit usa un HOME propio en /var/lib para su configuración.
+StateDirectory=smartphone-dashboard
+Environment=HOME=/var/lib/smartphone-dashboard
+# Solo escucha en localhost; se accede por túnel SSH (el Security Group abre únicamente 22/tcp).
+ExecStart=/opt/smartphone-sales-ai/.venv/bin/streamlit run frontend/streamlit_app.py --server.port 8501 --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
