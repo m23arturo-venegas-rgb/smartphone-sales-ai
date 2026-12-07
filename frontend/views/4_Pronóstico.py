@@ -18,7 +18,7 @@ from frontend.components.ui import (  # noqa: E402
     table_view,
 )
 
-health = setup_page("Pronóstico")
+health = setup_page("Pronóstico", subtitle="Unidades esperadas para los próximos 1 a 3 meses, con intervalo del 80 %.")
 if not health["model_loaded"]:
     st.error("No hay modelo entrenado. Ejecuta `python scripts/train_model.py`.")
     st.stop()
@@ -60,7 +60,7 @@ if res:
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=x_band + x_band[::-1],
                              y=[anchor["units"], *fc["upper_80"]] + [*fc["lower_80"][::-1], anchor["units"]],
-                             fill="toself", fillcolor="rgba(244,114,48,0.18)", line=dict(width=0),
+                             mode="lines", fill="toself", fillcolor="rgba(244,114,48,0.18)", line=dict(width=0),
                              name="Intervalo 80 %", hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=hist["period"], y=hist["units"], mode="lines", name="Histórico",
                              line=dict(width=2, color=HISTORY_COLOR),

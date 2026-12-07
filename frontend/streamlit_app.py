@@ -59,4 +59,9 @@ else:
             st.Page(PAGES / "8_Explicación_y_limitaciones.py", title="Explicación y limitaciones", icon="ℹ️"),
         ],
     })
+with st.sidebar:
+    sub = ("Mercado nacional de México · UN Comtrade" if origin == NATIONAL_ORIGIN
+           else "Análisis de ventas por marca y modelo")
+    st.markdown(f'<p class="ss-sidebar-brand">📱 SmartphoneSales AI</p><p class="ss-sidebar-sub">{sub}</p>',
+                unsafe_allow_html=True)
 nav.run()

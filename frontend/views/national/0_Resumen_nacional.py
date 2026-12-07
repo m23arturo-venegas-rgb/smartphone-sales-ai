@@ -12,10 +12,10 @@ import streamlit as st  # noqa: E402
 from frontend.components.api_client import fetch_sales, get  # noqa: E402
 from frontend.components.ui import FORECAST_COLOR, HISTORY_COLOR, setup_page, style, table_view  # noqa: E402
 
-health = setup_page("Mercado nacional de teléfonos móviles")
-st.caption("Pronóstico del mercado de teléfonos móviles en México con datos oficiales de comercio exterior. "
-           "La serie mide la oferta que entra al país cada mes (importaciones − exportaciones), un indicador "
-           "adelantado de las ventas nacionales.")
+health = setup_page(
+    "Mercado nacional de teléfonos móviles",
+    subtitle="Pronóstico del mercado mexicano con datos oficiales de comercio exterior: la oferta que entra al "
+             "país cada mes (importaciones − exportaciones), indicador adelantado de las ventas nacionales.")
 
 sales = pd.DataFrame(fetch_sales()["items"])
 if sales.empty:
@@ -37,26 +37,41 @@ c3.metric("Valor unitario de importación", f"US$ {last12['avg_price'].mean():,.
           help="Valor en aduana por teléfono importado, promedio de los últimos 12 meses.")
 c4.metric("Último mes con datos", last.strftime("%Y-%m"))
 
-st.subheader("Unidades netas por mes")
 roll = sales.set_index("period")["units"].rolling(12, min_periods=12).mean()
 fig = go.Figure()
 fig.add_trace(go.Scatter(x=sales["period"], y=sales["units"], mode="lines", name="Mensual",
-                         line=dict(width=2, color=HISTORY_COLOR), hovertemplate="%{x|%Y-%m}: %{y:,.0f}<extra></extra>"))
+                         line=dict(width=2, color=HISTORY_COLOR), fill="tozeroy",
+                         fillcolor="rgba(37,125,224,0.08)",
+                         hovertemplate="%{x|%Y-%m}: %{y:,.0f}<extra></extra>"))
 fig.add_trace(go.Scatter(x=roll.index, y=roll.values, mode="lines", name="Promedio móvil 12 meses",
                          line=dict(width=2, color=FORECAST_COLOR),
                          hovertemplate="Promedio 12 m: %{y:,.0f}<extra></extra>"))
-st.plotly_chart(style(fig, y_title="Teléfonos (unidades)"), width="stretch")
+st.plotly_chart(style(fig, y_title="Teléfonos (unidades)", title="Unidades netas por mes"), width="stretch")
 
 annual = (sales.assign(año=sales["period"].dt.year).groupby("año")
           .agg(meses=("units", "size"), unidades=("units", "sum"), valor_neto_usd=("revenue", "sum")).reset_index())
+left, right = st.columns([3, 2])
+with left:
+    partial = annual["meses"] < 12
+    fig = go.Figure(go.Bar(
+        x=annual["año"].astype(str), y=annual["unidades"] / 1e6,
+        marker=dict(color=["rgba(37,125,224,0.40)" if p else HISTORY_COLOR for p in partial], cornerradius=4),
+        text=[f"{m} meses" if p else "" for m, p in zip(annual["meses"], partial, strict=True)],
+        textposition="outside", cliponaxis=False,
+        hovertemplate="%{x}: %{y:,.2f} M<extra></extra>"))
+    fig = style(fig, height=340, y_title="Millones de unidades", title="Total por año")
+    fig.update_layout(hovermode="closest", showlegend=False, margin=dict(l=10, r=40, t=64, b=10))
+    st.plotly_chart(fig, width="stretch")
+with right:
+    with st.container(border=True):
+        st.markdown("**Estado del sistema**")
+        st.markdown(f":material/api: **API:** {health['status']} · entorno `{health['app_env']}`  \n"
+                    f":material/database: **Base de datos:** {health['database']}  \n"
+                    f":material/model_training: **Modelo:** `{health['model_version'] or 'no entrenado'}`")
+        if health["model_loaded"]:
+            info = get("/model-info")
+            st.caption(f"Algoritmo `{info['algorithm']}` · histórico {info['history']['start']} a "
+                       f"{info['history']['end']} · horizonte máximo {info['max_horizon']} meses. "
+                       "Fuente: UN Comtrade, reportante México.")
+    st.caption("Si el último año está incompleto (barra más clara), compáralo por promedio mensual, no por total.")
 table_view(annual, "Ver totales por año")
-
-st.subheader("Estado del sistema")
-s1, s2, s3 = st.columns(3)
-s1.write(f"**API:** {health['status']} · entorno `{health['app_env']}`")
-s2.write(f"**Base de datos:** {health['database']}")
-s3.write(f"**Modelo:** `{health['model_version'] or 'no entrenado'}`")
-if health["model_loaded"]:
-    info = get("/model-info")
-    st.caption(f"Algoritmo `{info['algorithm']}` · histórico {info['history']['start']} a {info['history']['end']} · "
-               f"horizonte máximo {info['max_horizon']} meses. Fuente: UN Comtrade, reportante México.")
