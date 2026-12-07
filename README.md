@@ -4,10 +4,6 @@ Sistema inteligente de análisis y predicción de ventas de smartphones (Apple, 
 vivo, Huawei, Google) para pequeños comercios y distribuidores de Puebla.
 Proyecto final — Ingeniería en Desarrollo y Gestión de Software, UTBIS Puebla.
 
-> ⚠️ **Datos actuales: SINTÉTICOS de demostración (`SYNTHETIC_DEMO`).** No existe un dataset público verificable
-> de ventas reales por modelo (ver `reports/data_sources.md`). El sistema está listo para importar el POS real de
-> un comercio (`POS_REAL`) sin cambiar código. Ninguna métrica actual representa desempeño con ventas reales.
-
 ## Qué hace
 - **ETL** con validación, limpieza, agregación mensual y trazabilidad (`lineage.json`, filas rechazadas con motivo).
 - **Pronóstico** de unidades por marca/modelo a 1–3 meses con intervalo del 80 %, comparando baselines,
