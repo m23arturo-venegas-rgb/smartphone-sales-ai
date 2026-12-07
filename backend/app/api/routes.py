@@ -168,12 +168,22 @@ def metrics(service: ForecastService = Depends(get_service)):
 @router.get("/model-info", response_model=ModelInfoOut, tags=["modelo"])
 def model_info(service: ForecastService = Depends(get_service)):
     md = _model_or_503(service).metadata
-    limitations = [
-        f"Horizonte máximo: {md['max_horizon']} meses (pronóstico directo).",
-        "Solo pronostica modelos con histórico; no estima lanzamientos nuevos sin ventas previas.",
-        "No incorpora variables externas (macroeconomía, competencia, inventario disponible).",
-        "Si hubo faltantes de inventario, las ventas registradas subestiman la demanda real.",
-    ]
+    if md["data_origin"] == "MX_NATIONAL_TRADE":
+        limitations = [
+            f"Horizonte máximo: {md['max_horizon']} meses (pronóstico directo).",
+            "Pronostica importaciones netas de teléfonos móviles (oferta que entra al país, sell-in), no ventas "
+            "al consumidor: el inventario en tránsito o en almacén separa ambos números.",
+            "Serie nacional total: no hay datos públicos reales por marca ni por modelo.",
+            "Fuente: UN Comtrade (datos aduanales que México reporta); los meses recientes pueden revisarse.",
+            "No incorpora variables externas (tipo de cambio, aranceles, lanzamientos, macroeconomía).",
+        ]
+    else:
+        limitations = [
+            f"Horizonte máximo: {md['max_horizon']} meses (pronóstico directo).",
+            "Solo pronostica modelos con histórico; no estima lanzamientos nuevos sin ventas previas.",
+            "No incorpora variables externas (macroeconomía, competencia, inventario disponible).",
+            "Si hubo faltantes de inventario, las ventas registradas subestiman la demanda real.",
+        ]
     if not md["is_real_data"]:
         limitations.insert(0, "Entrenado con datos SINTÉTICOS: las métricas no representan desempeño real.")
     return ModelInfoOut(data=DataContext(**service.data_context()), limitations=limitations,

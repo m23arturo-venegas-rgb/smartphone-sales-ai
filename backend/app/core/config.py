@@ -32,8 +32,8 @@ class Settings(BaseSettings):
     @field_validator("data_source")
     @classmethod
     def _source(cls, v: str) -> str:
-        if v not in {"demo", "pos"}:
-            raise ValueError("DATA_SOURCE debe ser 'demo' o 'pos'")
+        if v not in {"demo", "pos", "mx"}:
+            raise ValueError("DATA_SOURCE debe ser 'demo', 'pos' o 'mx'")
         return v
 
     @model_validator(mode="after")

@@ -13,11 +13,11 @@ import os
 import _bootstrap  # noqa: F401
 
 from infrastructure.aws.s3_storage import bucket_security_status, make_client, plan_uploads, upload
-from ml.config import PROJECT_ROOT
+from ml.config import PROJECT_ROOT, SOURCES
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--source", default="demo", choices=["demo", "pos"])
+    ap.add_argument("--source", default="demo", choices=sorted(SOURCES))
     ap.add_argument("--bucket", default=os.getenv("S3_BUCKET", ""))
     ap.add_argument("--include-pos", action="store_true", help="permite subir datos POS reales (requiere permiso)")
     ap.add_argument("--check", action="store_true")

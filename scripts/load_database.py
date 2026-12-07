@@ -13,13 +13,13 @@ from alembic.config import Config
 from backend.app.core.config import get_settings
 from backend.app.database.session import get_sessionmaker
 from backend.app.services.data_loader import load_market_context, load_monthly_sales, register_model_version
-from ml.config import MARKET_CONTEXT_DIR, PROJECT_ROOT, get_source
+from ml.config import MARKET_CONTEXT_DIR, PROJECT_ROOT, SOURCES, get_source
 from ml.etl.market_context import load_market_context as read_market
 from ml.etl.pipeline import load_curated
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--source", default="demo", choices=["demo", "pos"])
+    ap.add_argument("--source", default="demo", choices=sorted(SOURCES))
     ap.add_argument("--skip-market", action="store_true")
     a = ap.parse_args()
     print(f"Base de datos: {get_settings().safe_database_url}")

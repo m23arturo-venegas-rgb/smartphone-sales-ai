@@ -10,13 +10,13 @@ import json
 import _bootstrap  # noqa: F401
 import pandas as pd
 
-from ml.config import get_source
+from ml.config import SOURCES, get_source
 from ml.etl.pipeline import load_curated
 from ml.monitoring.drift import drift_report
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--source", default="demo", choices=["demo", "pos"])
+    ap.add_argument("--source", default="demo", choices=sorted(SOURCES))
     ap.add_argument("--reference-end")
     a = ap.parse_args()
     src = get_source(a.source)

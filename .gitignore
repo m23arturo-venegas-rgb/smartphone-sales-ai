@@ -29,6 +29,8 @@ data/raw/pos/*
 !data/raw/pos/.gitkeep
 !data/raw/pos/README.md
 !data/raw/pos/column_mapping.example.json
+# Serie nacional (UN Comtrade): se versiona el CSV consolidado y su metadata; las respuestas crudas son caché
+data/raw/mx_national/comtrade_raw/
 # Salidas regenerables del ETL
 data/processed/*
 !data/processed/.gitkeep

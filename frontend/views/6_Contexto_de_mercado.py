@@ -11,7 +11,8 @@ from frontend.components.ui import line_by_brand, setup_page, table_view  # noqa
 
 setup_page("Contexto de mercado", show_origin=False)  # esta página muestra datos reales de IDC
 st.info("Datos **reales** publicados por IDC: **envíos de fabricantes (shipments) a nivel mundial**, no ventas "
-        "al consumidor en Puebla. Se muestran como contexto y no se usan para entrenar el modelo.", icon="🌎")
+        "al consumidor en México. Se muestran como contexto por marca y no se usan para entrenar el modelo.",
+        icon="🌎")
 
 res = get("/market-context")
 if not res["available"]:

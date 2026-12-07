@@ -22,8 +22,8 @@ st.markdown(f"Modelo `{info['algorithm']}` · versión `{m['model_version']}` ·
             "(6 meses, usada una sola vez).")
 
 k = st.columns(5)
-k[0].metric("MAE (unidades)", f"{t['mae']:.2f}", f"{t['mae'] - b['mae']:+.2f} vs baseline", delta_color="inverse")
-k[1].metric("RMSE", f"{t['rmse']:.2f}", f"{t['rmse'] - b['rmse']:+.2f} vs baseline", delta_color="inverse")
+k[0].metric("MAE (unidades)", f"{t['mae']:,.2f}", f"{t['mae'] - b['mae']:+,.2f} vs baseline", delta_color="inverse")
+k[1].metric("RMSE", f"{t['rmse']:,.2f}", f"{t['rmse'] - b['rmse']:+,.2f} vs baseline", delta_color="inverse")
 k[2].metric("WAPE", f"{t['wape']:.1%}", f"{(t['wape'] - b['wape']) * 100:+.1f} pp vs baseline", delta_color="inverse")
 k[3].metric("sMAPE", f"{t['smape']:.1%}")
 k[4].metric("Cobertura intervalo 80 %", f"{t['interval_coverage_80']:.0%}")
@@ -46,8 +46,8 @@ with c1:
     st.subheader("Error por horizonte")
     h = pd.DataFrame(m["test_by_horizon"])
     fig = go.Figure(go.Bar(x=h["horizon"].astype(int).map(lambda v: f"{v} mes(es)"), y=h["mae"],
-                           marker=dict(color=HISTORY_COLOR, cornerradius=4), text=h["mae"].map("{:.2f}".format),
-                           textposition="outside", hovertemplate="%{x}: MAE %{y:.2f}<extra></extra>"))
+                           marker=dict(color=HISTORY_COLOR, cornerradius=4), text=h["mae"].map("{:,.2f}".format),
+                           textposition="outside", hovertemplate="%{x}: MAE %{y:,.2f}<extra></extra>"))
     fig = style(fig, height=320, y_title="MAE (unidades)")
     fig.update_layout(hovermode="closest")
     st.plotly_chart(fig, width="stretch")
@@ -65,15 +65,16 @@ with c2:
         fig.update_xaxes(title="Aumento del MAE al permutar")
         st.plotly_chart(fig, width="stretch")
 
-st.subheader("Error por marca (prueba)")
-st.dataframe(pd.DataFrame(m["test_by_brand"])[["brand", "mae", "rmse", "wape", "n"]].round(3),
-             width="stretch", hide_index=True)
+by_brand = pd.DataFrame(m["test_by_brand"])
+if len(by_brand) > 1:
+    st.subheader("Error por marca (prueba)")
+    st.dataframe(by_brand[["brand", "mae", "rmse", "wape", "n"]].round(3), width="stretch", hide_index=True)
 
 st.subheader("Análisis de residuos (real − pronóstico)")
 r = m["residuals_test"]
 rc = st.columns(4)
-rc[0].metric("Sesgo medio", f"{r['mean_error_bias']:+.2f} u.")
-rc[1].metric("Desv. estándar", f"{r['std_error']:.2f}")
+rc[0].metric("Sesgo medio", f"{r['mean_error_bias']:+,.2f} u.")
+rc[1].metric("Desv. estándar", f"{r['std_error']:,.2f}")
 rc[2].metric("% sobrepronóstico", f"{r['share_overforecast']:.0%}")
 rc[3].metric("Autocorrelación lag-1", f"{r['lag1_autocorr_by_series_mean']:.2f}")
 

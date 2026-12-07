@@ -21,6 +21,7 @@ TEXT = "#191919"
 TEXT_2 = "#666666"
 GRID = "#e6e6e6"
 FORECAST_COLOR = "#f47230"
+NATIONAL_ORIGIN = "MX_NATIONAL_TRADE"
 HISTORY_COLOR = "#257de0"
 
 
@@ -44,10 +45,16 @@ def setup_page(title: str, icon: str = "📱", show_origin: bool = True) -> dict
 
 def data_banner(data: dict) -> None:
     """Etiqueta discreta del origen de los datos (no se presentan datos de demostración como reales)."""
-    if not data["is_real_data"]:
+    if data["data_origin"] == NATIONAL_ORIGIN:
+        st.caption("Datos reales: importaciones netas de teléfonos móviles de México (UN Comtrade)")
+    elif not data["is_real_data"]:
         st.caption("Datos de demostración")
     else:
         st.caption(f"Datos reales de punto de venta ({data['data_origin']})")
+
+
+def is_national(health: dict) -> bool:
+    return health["data"]["data_origin"] == NATIONAL_ORIGIN
 
 
 def style(fig: go.Figure, height: int = 420, y_title: str = "Unidades") -> go.Figure:

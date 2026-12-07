@@ -4,6 +4,9 @@ Cada origen de datos se mantiene SEPARADO (carpetas, artefactos y registros en B
 
 * ``demo``  -> SYNTHETIC_DEMO: datos ficticios generados para probar el software.
 * ``pos``   -> POS_REAL: ventas reales (sell-through) de un comercio que autorizó su uso.
+* ``mx``    -> MX_NATIONAL_TRADE: serie nacional REAL de México, importaciones netas mensuales de teléfonos
+  móviles (UN Comtrade, fracciones 8517.12 / 8517.13 / 8517.14). Indicador de oferta (sell-in), no venta
+  al consumidor; sin desglose por marca.
 
 El contexto de mercado (envíos de fabricantes) vive aparte en ``data/market_context`` y
 nunca se mezcla con las series transaccionales.
@@ -65,7 +68,21 @@ SOURCES: dict[str, DataSource] = {
             "que autorizó su uso. Cobertura limitada a ese comercio."
         ),
     ),
+    "mx": DataSource(
+        key="mx",
+        data_origin="MX_NATIONAL_TRADE",
+        is_real_data=True,
+        raw_dir=DATA_DIR / "raw" / "mx_national",
+        description=(
+            "Serie nacional REAL de México: importaciones netas mensuales de teléfonos móviles "
+            "(importaciones − exportaciones, unidades; UN Comtrade, reportante México). Es un indicador de "
+            "oferta (sell-in) que aproxima el mercado nacional; no es venta al consumidor ni se desglosa por marca."
+        ),
+    ),
 }
+
+NATIONAL_BRAND = "México"
+NATIONAL_MODEL = "Teléfonos móviles (importación neta)"
 
 
 def get_source(key: str) -> DataSource:

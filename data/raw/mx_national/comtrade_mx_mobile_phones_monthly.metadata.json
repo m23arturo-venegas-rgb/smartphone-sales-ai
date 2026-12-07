@@ -1,0 +1,12 @@
+{
+  "source": "UN Comtrade (https://comtradeplus.un.org), acceso público preview, reportante México (484)",
+  "commodity_codes": "851712,851713,851714",
+  "flows": "M (importaciones), X (exportaciones)",
+  "partner": "Mundo",
+  "downloaded_at": "2026-12-07T19:17:45+00:00",
+  "months_with_data": 140,
+  "rows": 360,
+  "data_origin": "MX_NATIONAL_TRADE",
+  "is_real_data": true,
+  "note": "Indicador de oferta (sell-in): importaciones netas de teléfonos móviles; no es venta al consumidor."
+}
