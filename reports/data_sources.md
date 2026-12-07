@@ -83,7 +83,7 @@ Fecha o periodo · marca · modelo · unidades vendidas (§3.3 del documento mae
 
 | Opción | Objetivo del modelo | Validez de los resultados | Requisito |
 |---|---|---|---|
-| **1 (recomendada)** | Ventas reales (*sell-through*) por marca/modelo/mes | Resultados reales para esa población | Historial POS de un comercio de Puebla, ≥ 24 meses, con autorización escrita y anonimizado |
+| **1 (recomendada)** | Ventas reales (*sell-through*) por marca/modelo/mes | Resultados reales para esa población | Historial POS de un comercio de Puebla, ≥ 31 meses, con autorización escrita y anonimizado |
 | 2 | Envíos de fabricantes por marca/trimestre | Reales, pero **no son ventas** | Usar C1/C3 (con atribución a Counterpoint) |
 | 3 | Demostración de la plataforma | **Ninguna métrica es resultado real** | Usar A2 (procedencia no verificada) o datos sintéticos propios en `data/sample_synthetic/`, etiquetados |
 

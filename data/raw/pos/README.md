@@ -7,7 +7,7 @@ Todo el contenido de esta carpeta (excepto este README y el ejemplo de mapeo) es
 1. Autorización escrita del comercio (alcance, uso académico, conservación, publicación de resultados agregados).
 2. Anonimización: eliminar nombres, teléfonos, correos o RFC de clientes y de empleados. El sistema solo necesita
    fecha, marca, modelo y unidades (opcional: precio, importe, descuento, sucursal, canal, gama, promoción).
-3. Mínimo recomendado: **24 meses** de historial (el entrenamiento exige ≥ 30 meses objetivo; con menos, el
+3. Mínimo: **31 meses** de historial (el entrenamiento exige ≥ 30 meses objetivo; con menos, el
    script se detiene con un mensaje explícito).
 
 ## Formato aceptado

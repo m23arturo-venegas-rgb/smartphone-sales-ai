@@ -56,7 +56,7 @@ python scripts/provision_aws.py plan           # plan de despliegue (sin cambios
 ```
 
 ## Usar datos POS reales
-Ver `data/raw/pos/README.md`: autorización, anonimización, ≥ 24 meses, mapeo de columnas; luego
+Ver `data/raw/pos/README.md`: autorización, anonimización, ≥ 31 meses, mapeo de columnas; luego
 `--source pos` en los scripts y `DATA_SOURCE=pos` en `.env`.
 
 ## Pruebas y calidad
